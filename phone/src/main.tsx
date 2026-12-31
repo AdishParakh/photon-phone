@@ -123,7 +123,12 @@ function App() {
 
 // The keyboard covers the bottom of the page on an iPhone, so the layout has to be told how much is left.
 const vv = window.visualViewport
-const fit = () => { document.documentElement.style.setProperty('--h', `${vv ? vv.height : innerHeight}px`); document.documentElement.classList.toggle('typing', !!vv && vv.height < screen.height * 0.72 && matchMedia('(pointer: coarse)').matches); scrollTo(0, 0) }
-vv?.addEventListener('resize', fit); vv?.addEventListener('scroll', fit); addEventListener('resize', fit); fit()
+const fit = () => {
+  // A page opened out of sight can be told it has no height at all. The stylesheet's own height does until it's shown.
+  const h = vv?.height || innerHeight
+  if (h > 100) document.documentElement.style.setProperty('--h', `${h}px`); else document.documentElement.style.removeProperty('--h')
+  document.documentElement.classList.toggle('typing', !!vv && vv.height < screen.height * 0.72 && matchMedia('(pointer: coarse)').matches); scrollTo(0, 0) }
+vv?.addEventListener('resize', fit); vv?.addEventListener('scroll', fit); addEventListener('resize', fit); addEventListener('pageshow', fit); document.addEventListener('visibilitychange', fit); fit()
 render(<App />, document.getElementById('app')!)
+document.getElementById('boot')?.remove()
 begin()
