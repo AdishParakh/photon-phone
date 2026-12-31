@@ -7,8 +7,20 @@
     <meta name="theme-color" content="#101518" media="(prefers-color-scheme: dark)" />
     <title>Photon</title>
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="/photon-phone/assets/index-CzrwtP6J.js"></script>
+    <script type="module" crossorigin src="/photon-phone/assets/index-CpFwnsXm.js"></script>
     <link rel="stylesheet" crossorigin href="/photon-phone/assets/index-xMCwFH9b.css">
   </head>
-  <body><div id="app"></div></body>
+  <body>
+    <!-- Shown at once, before the app itself has arrived, and says so if it can't start. -->
+    <div id="boot" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:#e9eef0;color:#1c272d;font:17px/1.4 system-ui,sans-serif"><b>Opening Photon…</b><span id="boot-why" style="max-width:34ch;overflow-wrap:anywhere;color:#56666e"></span></div>
+    <script>
+      (function () {
+        var why = function (t) { var e = document.getElementById('boot-why'); if (e) e.textContent = t }
+        addEventListener('error', function (e) { why(e.message ? 'It hit a problem: ' + e.message + ' (' + String(e.filename || '').split('/').pop() + ':' + e.lineno + ')' : 'Part of the page didn’t download. Check your connection, then reload.') }, true)
+        addEventListener('unhandledrejection', function (e) { why('It hit a problem: ' + (e.reason && e.reason.message || e.reason)) })
+        setTimeout(function () { var e = document.getElementById('boot-why'); if (e && !e.textContent) why('Still downloading. This can take a while on a slow connection.') }, 8000)
+      })()
+    </script>
+    <noscript>Photon needs JavaScript, which is turned off in this browser.</noscript>
+    <div id="app"></div></body>
 </html>
