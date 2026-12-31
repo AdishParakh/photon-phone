@@ -1,0 +1,1 @@
+{ "name": "Photon", "short_name": "Photon", "description": "LaTeX that runs on your phone", "id": "./", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#e9eef0", "theme_color": "#e9eef0", "icons": [{ "src": "icon-180.png", "sizes": "180x180", "type": "image/png" }, { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }] }

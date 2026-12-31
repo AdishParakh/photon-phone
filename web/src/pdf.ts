@@ -20,7 +20,7 @@ export class PdfView {
   onPage?: (n: number, of: number) => void
   onRender?: (page: number) => void
 
-  constructor(public el: HTMLElement) {
+  constructor(public el: HTMLElement, private margin = 32, private most = Infinity) {
     el.addEventListener('scroll', () => { this.soon(); this.report() }, { passive: true })
     el.addEventListener('dblclick', (e) => {
       const p = (e.target as HTMLElement).closest<HTMLElement>('.page')
@@ -70,7 +70,7 @@ export class PdfView {
     if (!this.pages.length) return
     const at = this.el.scrollTop / Math.max(1, this.el.scrollHeight)
     const before = this.scale
-    this.scale = this.zoom === 'fit' ? Math.max(0.2, (this.el.clientWidth - 32) / Math.max(...this.pages.map((p) => p.w))) : this.zoom
+    this.scale = this.zoom === 'fit' ? Math.max(0.2, (this.el.clientWidth - this.margin) / Math.max(...this.pages.map((p) => p.w))) : this.zoom
     for (const p of this.pages) { p.div.style.width = `${p.w * this.scale}px`; p.div.style.height = `${p.h * this.scale}px` }
     if (before !== this.scale) { this.gen++; this.el.scrollTop = at * this.el.scrollHeight; this.onScale?.(this.scale) }
     if (redraw) this.soon()
@@ -89,7 +89,7 @@ export class PdfView {
     const gen = this.gen, doc = this.doc
     p.busy = (async () => {
       const page = await doc.getPage(i + 1)
-      const dpr = Math.min(3, window.devicePixelRatio || 1), v = page.getViewport({ scale: this.scale * dpr })
+      const dpr = Math.min(3, window.devicePixelRatio || 1, Math.sqrt(this.most / (p.w * p.h)) / this.scale), v = page.getViewport({ scale: this.scale * dpr })
       const canvas = document.createElement('canvas')
       canvas.width = Math.floor(v.width); canvas.height = Math.floor(v.height)
       await page.render({ canvas, viewport: v }).promise

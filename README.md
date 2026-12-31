@@ -1,8 +1,8 @@
 # Photon for iPhone
 
-LaTeX that runs on the phone itself, in the browser. This is an early test: it has three sample documents and doesn't save what you type.
+Write LaTeX on your iPhone. It runs on the phone itself, so it works offline and your documents stay with you.
 
-**Try it:** https://adishparakh.github.io/photon-phone/
+**Get it:** open https://adishparakh.github.io/photon-phone/ in Safari, tap Share, then Add to Home Screen.
 
 The first visit downloads about 90 MB, and about 30 MB more for citations, so use Wi-Fi. The desktop app is [Photon](https://github.com/AdishParakh/photon).
 
@@ -26,7 +26,7 @@ To make `latex.pack` again from your own TeX Live, run `npm run tex`.
 
 ## Licence
 
-This app is under the GNU Affero General Public License, version 3 or later: see [LICENSE](LICENSE). `server/texlog.ts` and `web/src/pdf.ts` come from the desktop app and are also available under its MIT licence.
+This app is under the GNU Affero General Public License, version 3 or later: see [LICENSE](LICENSE). The files in `server`, `shared` and `web` come from the desktop app and are also available under its [MIT licence](https://github.com/AdishParakh/photon/blob/main/LICENSE).
 
 It includes work by other people:
 

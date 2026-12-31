@@ -1,6 +1,6 @@
 {
   "name": "photon-phone",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "private": true,
   "description": "LaTeX that runs on your iPhone",
   "license": "AGPL-3.0-or-later",
@@ -16,6 +16,7 @@
     "@codemirror/commands": "^6.11.2",
     "@codemirror/language": "^6.13.1",
     "@codemirror/legacy-modes": "^6.5.5",
+    "@codemirror/search": "^6.7.3",
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.5",
     "@lezer/highlight": "^1.2.5",
@@ -24,6 +25,7 @@
     "@types/node": "^26.6.12",
     "electron": "^45.8.3",
     "fflate": "^0.8.4",
+    "katex": "^0.19.6",
     "pdfjs-dist": "^6.5.438",
     "playwright-core": "^1.66.1",
     "preact": "^11.3.0",

@@ -58,7 +58,9 @@ function probe() {
   for (let i = 0; i < 30; i++) f(1e6)
   return { js: Math.round(js), wasm: Math.round(performance.now() - u), x: x & 1 }
 }
-let want: { id: number; files: Files; root: string; project: string } | undefined, busy = false
+let want: { id: number; root: string; project: string } | undefined, busy = false
+// The page sends only what changed, so typing never copies every picture.
+let mine: Files = {}, whose = ''
 async function loop() {
   if (busy) return
   busy = true
@@ -66,13 +68,18 @@ async function loop() {
     const w = want
     want = undefined
     const send = (b: Built) => postMessage({ type: 'built', id: w.id, root: w.root, ...b })
-    try { const e = await start(); send(await e.build(w.files, w.root, w.project, send, () => !!want)) } catch (e) { postMessage({ type: 'broke', id: w.id, why: e instanceof Error ? e.message : String(e) }) }
+    try { const e = await start(); send(await e.build({ ...mine }, w.root, w.project, send, () => !!want)) } catch (e) { postMessage({ type: 'broke', id: w.id, why: e instanceof Error ? e.message : String(e) }) }
   }
   busy = false
 }
 self.onmessage = async ({ data: d }) => {
   if (d.type === 'start') await start().catch((e) => postMessage({ type: 'broke', why: e.message }))
-  else if (d.type === 'build') { want = d; void loop() }
+  else if (d.type === 'build') {
+    if (d.project !== whose || d.files) { mine = {}; whose = d.project }
+    Object.assign(mine, d.files, d.put)
+    for (const p of d.drop ?? []) delete mine[p]
+    want = d; void loop()
+  }
   else if (d.type === 'probe') { const e = await start(); postMessage({ type: 'probe', ...probe(), heap: e.heap, times: e.times.splice(0) }) }
   else if (import.meta.env.DEV && d.type === 'run') postMessage({ type: 'run', why: (await start()).whyNot })
   else if (d.type === 'format') { const r = (await start()).format(); postMessage({ type: 'format', ...r }) }
