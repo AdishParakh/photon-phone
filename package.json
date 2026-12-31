@@ -1,0 +1,33 @@
+{
+  "name": "photon-phone",
+  "version": "0.0.1",
+  "private": true,
+  "description": "LaTeX that runs on your iPhone",
+  "license": "AGPL-3.0-or-later",
+  "author": "Adish Parakh",
+  "type": "module",
+  "scripts": {
+    "dev": "vite -c phone/vite.config.ts",
+    "build": "tsc -p phone && vite build -c phone/vite.config.ts",
+    "tex": "sh phone/tex/make.sh"
+  },
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/legacy-modes": "^6.5.5",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@lezer/highlight": "^1.2.5",
+    "@preact/preset-vite": "^2.10.6",
+    "@preact/signals": "^2.12.0",
+    "@types/node": "^26.6.12",
+    "electron": "^45.8.3",
+    "fflate": "^0.8.4",
+    "pdfjs-dist": "^6.5.438",
+    "playwright-core": "^1.66.1",
+    "preact": "^11.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

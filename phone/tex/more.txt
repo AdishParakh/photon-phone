@@ -1,0 +1,35 @@
+# Things the templates don't use but people add for themselves: file names, or folders ending in /
+mylatexformat.ltx
+cleveref.sty
+tex/latex/latexconfig/
+tex/latex/l3kernel/
+tex/latex/l3packages/
+tex/latex/l3backend/
+tex/latex/firstaid/
+tex/generic/hyphen/
+tex/generic/hyph-utf8/
+tex/latex/mathtools/
+tex/latex/hyperref/
+tex/latex/koma-script/
+tex/latex/memoir/
+tex/latex/tcolorbox/
+tex/latex/circuitikz/
+tex/latex/graphics/
+tex/latex/graphics-def/
+tex/latex/lm/
+tex/latex/psnfss/
+fonts/type1/public/lm/
+fonts/tfm/public/lm/
+tex/generic/dehyph/
+tex/generic/dehyph-exptl/
+# Fonts. A star at the end means every file that starts this way.
+fonts/tfm/jknappen/ec/
+fonts/tfm/public/tex-gyre/ec-*
+fonts/tfm/public/tex-gyre/ts1-*
+fonts/type1/public/tex-gyre/*
+fonts/enc/dvips/tex-gyre/*
+fonts/tfm/public/amsfonts/*
+# Reference styles, for documents that use BibTeX.
+bibtex/bst/
+bibtex/csf/base/
+bibtex/bib/IEEEtran/
